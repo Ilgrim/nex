@@ -390,29 +390,32 @@ export function TerminalPage() {
           />
         </Card>
       </Section>
-      <If when={platform.os === "macos"}>
-        <Section title="Keyboard" footnote="Automatic sends Alt on U.S. layouts and types special keys elsewhere.">
-          <Card>
-            <Row
-              first
-              label="Option key"
-              control={
-                <PopupSelect
-                  testID="option-as-alt"
-                  label="Option key"
-                  value={s().optionAsAlt}
-                  options={[
-                    { value: "auto" as OptionAsAlt, label: "Automatic (by keyboard layout)" },
-                    { value: "alt" as OptionAsAlt, label: "Alt (Meta)" },
-                    { value: "special" as OptionAsAlt, label: "Special characters" },
-                  ]}
-                  onChange={(v) => setSetting("optionAsAlt", v)}
-                />
-              }
-            />
-          </Card>
-        </Section>
-      </If>
+      <Section
+        title="Keyboard"
+        footnote={platform.os === "macos"
+          ? "Automatic sends Alt on U.S. layouts and types special keys elsewhere."
+          : "Automatic types the keyboard layout's characters (AltGr), as a non-U.S. Mac does; Alt (Meta) sends Escape sequences with Alt instead."}
+      >
+        <Card>
+          <Row
+            first
+            label={platform.os === "macos" ? "Option key" : "Alt key"}
+            control={
+              <PopupSelect
+                testID="option-as-alt"
+                label={platform.os === "macos" ? "Option key" : "Alt key"}
+                value={s().optionAsAlt}
+                options={[
+                  { value: "auto" as OptionAsAlt, label: "Automatic (by keyboard layout)" },
+                  { value: "alt" as OptionAsAlt, label: "Alt (Meta)" },
+                  { value: "special" as OptionAsAlt, label: "Special characters" },
+                ]}
+                onChange={(v) => setSetting("optionAsAlt", v)}
+              />
+            }
+          />
+        </Card>
+      </Section>
       <Section title="Scrolling" footnote="Move through terminal history smoothly with a trackpad or Magic Mouse. Programs that handle scrolling themselves still scroll by line.">
         <Card>
           <Row

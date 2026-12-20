@@ -1389,7 +1389,12 @@ pub fn NexTerminal(props: NexTerminalProps, cx: Scope<NexTerminalEvent>) -> impl
             let option_as_alt = match option_mode.as_deref() {
                 Some("alt") => true,
                 Some("special") => false,
-                _ => keys::macos_us_keyboard_layout(),
+                // Automatic: Alt on a U.S. Mac layout (where Option is not
+                // needed for @ { } | and the like), the layout's characters
+                // elsewhere. Off the Mac there is no layout to check, and
+                // AltGr is Alt (or Ctrl+Alt) on many keyboards: the
+                // characters win, as they do on a non-U.S. Mac.
+                _ => apple_keys() && keys::macos_us_keyboard_layout(),
             };
             let opts = KeyOptions { when: nsh_core::keymap::When::Always, repeat: true, for_focus: true, ..Default::default() };
             for (stroke, binding) in keys::bindings(apple_keys(), option_as_alt) {
